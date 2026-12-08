@@ -158,7 +158,7 @@ ul,ol{padding:0;list-style:none}
   .hero-m{display:none}
   .hero-d{display:block;position:relative;width:100%;aspect-ratio:1600/1067;container-type:inline-size}
 }
-.hero-d > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero-d > picture > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hero-d .lf{position:absolute;color:#7dbb3c;filter:drop-shadow(0 1px 1px rgba(0,0,0,.25));animation:leaf 9s ease-in-out infinite}
 @keyframes leaf{0%,100%{transform:translateY(0) rotate(var(--r))}50%{transform:translateY(-14px) rotate(calc(var(--r) + 8deg))}}
 .hero-d .col{position:absolute;top:19%;bottom:9%;left:7.4%;width:26.8%;display:flex;flex-direction:column;align-items:center;
@@ -538,7 +538,10 @@ html.md-open{overflow:hidden}
 
     <div class="hero-m">
       <div class="cq">
-        <img src="/assets/acacia/hero-mobile.webp" alt="" width="900" height="1457" fetchpriority="high">
+        <!-- Both hero blocks are in the page and CSS hides one at 768px, but an <img>
+             inside a display:none block still downloads. The <source> hands the hidden
+             one a 1px GIF instead, so a visit fetches one hero, not both (~130-160KB). -->
+        <picture><source media="(min-width:768px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><img src="/assets/acacia/hero-mobile.webp" alt="" width="900" height="1457" fetchpriority="high"></picture>
         <div class="panel" aria-hidden="true">
           <p class="l1">Elegant 1 BHK</p>
           <p class="l2">Residential</p>
@@ -554,7 +557,7 @@ html.md-open{overflow:hidden}
     </div>
 
     <div class="hero-d">
-      <img src="/assets/acacia/hero-desktop.webp" alt="Rajlaxmi Acacia: a road-facing residential and commercial building surrounded by greenery" width="1600" height="1067" fetchpriority="high">
+      <picture><source media="(max-width:767.98px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><img src="/assets/acacia/hero-desktop.webp" alt="Rajlaxmi Acacia: a road-facing residential and commercial building surrounded by greenery" width="1600" height="1067" fetchpriority="high"></picture>
       <svg class="lf" style="left:38%;top:12%;width:18px;height:18px;--r:20deg;animation-delay:0s" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 21C3 10 10 3 21 3c0 11-7 18-18 18Zm0 0 9-9"/></svg>
       <svg class="lf" style="left:58%;top:6%;width:14px;height:14px;--r:-30deg;animation-delay:1.5s" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 21C3 10 10 3 21 3c0 11-7 18-18 18Zm0 0 9-9"/></svg>
       <svg class="lf" style="left:86%;top:18%;width:20px;height:20px;--r:45deg;animation-delay:3s" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 21C3 10 10 3 21 3c0 11-7 18-18 18Zm0 0 9-9"/></svg>

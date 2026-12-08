@@ -721,7 +721,7 @@
        Bounding the height by the width instead keeps the ratio exact. */
     height:min(62vh,600px,42vw);width:auto;max-width:100%;margin-inline:auto;
     border-radius:30px;
-    background-image:url("assets/about-plate.jpg");
+    background-image:url("assets/about-plate.webp");
     background-size:cover;background-position:center;background-color:var(--charcoal);
     /* a subtle light hairline just inside the edge for a premium matte frame */
     box-shadow:0 50px 110px -46px rgba(40,32,18,.5),
@@ -975,7 +975,7 @@
     opacity:.03;mix-blend-mode:multiply;will-change:transform;}
   /* top-left: the real pencil sketch, blended into the paper, edges feathered */
   .sp-decor.l{left:-6%;top:-2%;width:42%;aspect-ratio:1376/768;opacity:.5;
-    background:url("house-sketch.jpg") no-repeat left top/contain;
+    background:url("house-sketch.webp") no-repeat left top/contain;
     -webkit-mask-image:radial-gradient(80% 88% at 26% 34%,#000 38%,transparent 82%);
             mask-image:radial-gradient(80% 88% at 26% 34%,#000 38%,transparent 82%);}
   .sp-decor.r{right:-3%;top:3%;width:28%;}
@@ -1160,10 +1160,10 @@
     width:min(760px,56%);aspect-ratio:1376/768;background-position:center;
     background-repeat:no-repeat;background-size:cover;
     mix-blend-mode:multiply;opacity:.9;will-change:transform;}
-  .why-plan-r{right:-7%;background-image:url("floor-plan.jpg");
+  .why-plan-r{right:-7%;background-image:url("floor-plan.webp");
     -webkit-mask-image:radial-gradient(84% 92% at 80% 26%,#000 42%,transparent 82%);
             mask-image:radial-gradient(84% 92% at 80% 26%,#000 42%,transparent 82%);}
-  .why-plan-l{left:-7%;background-image:url("floor-plan-l.jpg");
+  .why-plan-l{left:-7%;background-image:url("floor-plan-l.webp");
     -webkit-mask-image:radial-gradient(84% 92% at 20% 26%,#000 42%,transparent 82%);
             mask-image:radial-gradient(84% 92% at 20% 26%,#000 42%,transparent 82%);}
 
@@ -1402,7 +1402,7 @@
      is not worth a wrapper element to chase. The 90% still governs the
      stacked tier, where this column is its own content's height. */
   .why-tower{position:absolute;right:-10%;bottom:0;width:72%;height:min(90%,31rem);
-    background:url("sketch-tower.jpg") no-repeat right bottom/contain;
+    background:url("sketch-tower.webp") no-repeat right bottom/contain;
     mix-blend-mode:multiply;opacity:.34;pointer-events:none;
     -webkit-mask-image:radial-gradient(118% 84% at 72% 60%,#000 40%,transparent 86%);
             mask-image:radial-gradient(118% 84% at 72% 60%,#000 40%,transparent 86%);}
@@ -1521,7 +1521,7 @@
      channel — the same idiom as `.owd-art` and `.col-decor` */
   .wtl-art{position:absolute;top:0;right:0;z-index:0;pointer-events:none;
     width:clamp(150px,26%,280px);aspect-ratio:760/424;
-    background:url('assets/project-floral-right.png') no-repeat right top/contain;
+    background:url('assets/project-floral-right.webp') no-repeat right top/contain;
     opacity:.42;mix-blend-mode:multiply;
     -webkit-mask-image:radial-gradient(78% 88% at 84% 18%,#000 36%,transparent 82%);
             mask-image:radial-gradient(78% 88% at 84% 18%,#000 36%,transparent 82%);}
@@ -2195,7 +2195,7 @@
      lifted to 1. */
   .owd-art{position:absolute;top:0;right:0;z-index:0;pointer-events:none;
     width:clamp(165px,30%,300px);aspect-ratio:760/424;
-    background:url('assets/project-floral-right.png') no-repeat right top/contain;
+    background:url('assets/project-floral-right.webp') no-repeat right top/contain;
     opacity:.5;mix-blend-mode:multiply;
     -webkit-mask-image:radial-gradient(78% 88% at 84% 18%,#000 36%,transparent 82%);
             mask-image:radial-gradient(78% 88% at 84% 18%,#000 36%,transparent 82%);}
@@ -2937,7 +2937,7 @@
       <div class="why-stage">
         <div class="why-feature">
           <div class="img" role="img" aria-label="The Raajlaxmi Group team"
-               style="background-image:url('assets/why-team.jpg'),linear-gradient(160deg,#20304a,#54687f)"></div>
+               style="background-image:url('assets/why-team.webp'),linear-gradient(160deg,#20304a,#54687f)"></div>
         </div>
 
       </div>
@@ -3585,7 +3585,7 @@
     const about = document.getElementById('about');
     if(!about) return;
 
-    // the plate is painted from CSS (assets/about-plate.jpg) — no inline
+    // the plate is painted from CSS (assets/about-plate.webp) — no inline
     // background here, or it would override the stylesheet.
 
     const nums = [...about.querySelectorAll('.ab-num')];
@@ -4439,7 +4439,7 @@
       grid.innerHTML = list.length
         ? list.map(([name,file,trade]) => `
           <article class="br-item">
-            <div class="br-logo"><img src="assets/logos/${file}.png" alt="${name}" loading="lazy"></div>
+            <div class="br-logo"><img src="assets/logos/${file}.webp" alt="${name}" loading="lazy"></div>
             <div class="br-cat">${trade}</div>
           </article>`).join('')
         : `<p class="br-empty">Nothing listed under this trade yet.</p>`;
@@ -5027,7 +5027,7 @@
          metered connection. The media query above must agree with this one. */
       const portrait = matchMedia('(orientation:portrait) and (max-width:900px)').matches;
       const heroFilm = portrait
-        ? (txt(d.heroVideoMobileUrl) || 'assets/hero-mobile.mp4')
+        ? (txt(d.heroVideoMobileUrl) || 'https://cdn.sanity.io/files/lc9w15ba/production/80c0c2b230401b4c53435d40d7d16476bc33dd94.mp4')  /* assets/hero-mobile.mp4, served from Sanity */
         : txt(d.heroVideoUrl);
 
       /* no `heavy` flag any more — the hero is fetched on every connection
@@ -5065,7 +5065,7 @@
 
       /* The plate is painted from CSS. An inline background only goes on when
          the CMS actually carries a photograph — otherwise the stylesheet keeps
-         assets/about-plate.jpg, which is why this is not set unconditionally. */
+         assets/about-plate.webp, which is why this is not set unconditionally. */
       const plateUrl = txt(d.aboutImageUrl);
       const plate = document.getElementById('abPhoto');
       if(plate && plateUrl) plate.style.backgroundImage = `url('${plateUrl}')`;

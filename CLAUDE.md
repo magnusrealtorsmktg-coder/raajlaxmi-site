@@ -262,6 +262,44 @@ blocks it as `[Production Deploy]`, and blocks editing
 Since pushing is now the deploy, **a push to `main` publishes to production** —
 treat it as the outward-facing action it is and confirm before pushing.
 
+### The Netlify Free plan: bandwidth is the budget (8 Dec)
+
+The Netlify team (`magnus realtorsmktg`) left Pro on 9 Dec 2026 for the
+**Free plan: 300 credits a month, a HARD cap, shared by all three projects on
+the team — and when it runs out EVERY project pauses until the next cycle.**
+Rates per Netlify's docs: bandwidth **20 credits/GB** (so ~15 GB/month at
+most), requests **2 credits/10,000**, and a production deploy has been quoted
+at **15 credits — every `git push` to main is one**, so batch pushes.
+
+Sanity's free plan carries 100 GB of asset bandwidth, so **anything heavy goes
+to Sanity, not `assets/`.** What was moved or shrunk on 8 Dec, measured:
+
+| what | before | after |
+|---|---|---|
+| `services-film.mp4` / `-mobile.mp4`, `hero-mobile.mp4` | 17 MB on Netlify | on `cdn.sanity.io` (`studio/scripts/upload-static-videos.mjs`, hard-coded URLs in `services.html` and `index.html`) |
+| `footer.png` (services closing band) | 1,094 KB | `footer.webp` 41 KB |
+| `project-blueprint-left` / `-floral-right` (collection pages, testimonials, owner panel) | 691 KB | 55 KB WebP |
+| `house-sketch`, `sketch-tower`, `floor-plan`, `floor-plan-l` | 597 KB | 231 KB WebP (sketches at q55 — faint decor, checked side by side) |
+| `why-team`, `about-plate` | 409 KB | 225 KB WebP |
+| the 30 brand logos | 472 KB | 158 KB WebP with alpha (the template now asks for `.webp`) |
+| Acacia hero | both images on every visit | one: a `<picture>` hands the hidden one a 1px GIF |
+
+- **The old PNG/JPG/MP4 files are still in the repo and requested by
+  nothing.** The seed scripts upload some of them, which is why they stayed.
+  A new image should go in as WebP.
+- **`netlify.toml` gives images a 7-day browser cache** (Netlify's default
+  re-checks every image on every page view, and each check costs request
+  credits). The trade: an image replaced **at the same path** may show stale
+  for a week — give a changed image a new name. `*` in Netlify matches only a
+  trailing path, so loose image files are listed one by one there; **add a new
+  one to that list**. HTML, JS and CSS are left on the default.
+- **Not done, and the next levers if the cap is still tight:** the Acacia
+  gallery's three large tiles load full-size files (~580 KB) where the `-sm`
+  ones would do on desktop; `leaf-pattern.webp` (237 KB) barely shrinks; and
+  the corridor banners were left alone because of the SHA-1 guard on
+  `western-line.jpg`.
+- **Watch Team → Usage & billing** in the Netlify dashboard in the first weeks.
+
 ### Verifying locally — and one headless trap
 
 Serve the directory and check in a headless browser (recipe below). One thing
@@ -1580,9 +1618,11 @@ still needs a heading, so there is a real `<h1>` clipped to a 1px box reading
 `index.html` is pointed at for the same problem. Do not delete `.sv-sr`
 believing nothing uses it — this page's only heading is it.
 
-**It lives in `assets/`, not Sanity.** `.gitignore` only blocks root-level
-`*.mp4`, and this is the one page with no CMS behind it — a Sanity asset would
-add a hard-coded CDN URL and a dependency to the one page that has none.
+**SINCE 8 DEC IT IS SERVED FROM SANITY'S CDN, by a hard-coded URL**, and so
+is the phone hero fallback on `index.html` — see *The Netlify Free plan:
+bandwidth is the budget*. The files in `assets/` are kept but requested by
+nothing. (It used to live in `assets/` on purpose, to keep this page free of
+any CMS dependency; the Free plan's bandwidth cap outweighed that.)
 
 Five things about the swap are load-bearing:
 

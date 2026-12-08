@@ -1,7 +1,7 @@
 # Deploy configuration for the Raajlaxmi Group site.
 #
 # This is a static site with no build step, so Netlify publishes the repository
-# as it stands. Only tracked files are cloned on a Git deploy — 87 files, ~8.5MB
+# as it stands. Only tracked files are cloned on a Git deploy
 # — which is why this is the safe way to ship this project.
 #
 # WARNING, if you ever deploy from a laptop instead: `netlify deploy` publishes
@@ -27,3 +27,170 @@
 # Its URL and secret are environment variables set in the Netlify UI.
 [functions]
   directory = "netlify/functions"
+
+# ---------------------------------------------------------------------------
+# Browser caching for images — added 8 Dec 2026, when the team moved to the
+# Netlify FREE plan: a hard cap of 300 credits a month, shared by every project
+# on the team, and every project PAUSES when it runs out. Bandwidth costs 20
+# credits a GB and requests 2 credits per 10,000.
+#
+# Netlify's default is `max-age=0, must-revalidate`, so a visitor moving
+# between pages re-asks for every logo, sketch and icon on every page view.
+# These rules let the browser keep images for 7 days.
+#
+# THE TRADE: these files are not fingerprinted, so if one is REPLACED AT THE
+# SAME PATH a returning visitor may see the old picture for up to a week. To
+# change an image visibly at once, give the new file a new name.
+#
+# HTML, JS and CSS are deliberately left on Netlify's default: they change
+# with every deploy, and a stale saathi.js beside a fresh page would break.
+#
+# Netlify's `*` matches only "anything after" a prefix, so there is no
+# "every .webp" rule: whole image folders are covered below, and the loose
+# image files are listed one by one. ADD A NEW LOOSE IMAGE HERE.
+# ---------------------------------------------------------------------------
+
+[[headers]]
+  for = "/assets/logos/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/assets/acacia/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/assets/projects/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/favicon.ico"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/footer.webp"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/house-sketch.webp"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/sketch-tower.webp"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/floor-plan.webp"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/floor-plan-l.webp"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/assets/about-plate.webp"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/assets/why-team.webp"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/assets/project-blueprint-left.webp"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/assets/project-floral-right.webp"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/assets/apple-touch-icon.png"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/assets/favicon-32.png"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/assets/favicon-192.png"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/assets/cert-credai-mchi.png"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/assets/cert-maharera.png"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/assets/contact-render.jpg"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/assets/emi-hero.jpg"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/assets/hero-still.jpg"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/assets/hero-still-mobile.jpg"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/assets/logo.png"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/assets/logo-light.png"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/assets/oc-received.png"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/assets/saathi-icon.png"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/assets/services-film.jpg"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/assets/services-film-mobile.jpg"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/assets/sold-out.png"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
